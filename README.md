@@ -1,71 +1,45 @@
 # SCIPy-group-project
 
-# SciPy Group Project
+Here are four new ideas. Each borrows a theme from the paper (good starting guesses, comparing Newton-type methods, when to stop, solving the same equation many times) but applies it to a different problem. None reuses its equations or results.
 
-A short, hands-on Jupyter notebook that teaches one useful part of **SciPy**, shared with the community and presented in class.
+1. Solving Kepler's equation: how good does your first guess need to be? (my pick)
 
-> **Pick one by Dec 1.** We have a starter notebook for each option. Delete the one we don't use.
+To find where a planet or satellite is in its orbit, you solve Kepler's equation, M = E − e·sin(E), for E. It can't be solved by hand, and orbit software solves it millions of times.
 
-| Notebook | Question it answers |
-|---|---|
-| `distribution_fitting.ipynb` | "I have data. Which probability distribution fits it?" (`scipy.stats`) |
-| `optimizer_comparison.ipynb` | "Which `scipy.optimize` method should I use?" (`scipy.optimize`) |
+Compare a few simple starting guesses (E₀ = M, E₀ = M + e·sin M, E₀ = π) and SciPy's newton, Halley's method (newton with fprime2) and brentq.
+Show that as the orbit gets more stretched (e → 1), the bad guesses make Newton slow down or fail. Make a colorful map of iterations needed vs (M, e).
+Related to the paper: the same lesson that the starting guess and the method choice matter when you solve an equation over and over.
+New: different field (astronomy), different equation, and an all-SciPy notebook.
+Course topics: Rootfinding, Newton methods, Conditioning
+2. When should Newton stop?
 
-## How to run
-```bash
-pip install numpy scipy matplotlib pandas jupyter
-jupyter notebook
-```
-Or open the `.ipynb` file directly on GitHub to read it with all outputs already shown.
+Every root finder needs a rule for when it's done: is f(x) small enough, or has x stopped changing? Test SciPy's xtol and rtol settings on easy roots and on tricky ones like a double root (x−1)², and show when each rule lies to you.
 
-## Project statement
+Related to the paper: stopping rules and conditioning.
+New: a simple, general guide to SciPy's tolerance settings, which confuse a lot of users.
+Course topics: Conditioning and errors, Stability, Newton methods
+3. Solving 100,000 equations at once
 
-**Packages:** SciPy, NumPy, Matplotlib (plus pandas for the optimizer option)
+The paper's setting involves solving huge numbers of similar equations. Compare three ways to do that in SciPy:
 
-**Target audience:**
-- *Distributions:* students and scientists who have data and don't know which distribution describes it.
-- *Optimizers:* students and researchers who use `scipy.optimize.minimize` but don't know which `method=` to pick.
+a plain Python loop calling brentq
+newton with an array of starting points (it's vectorized)
+the newer scipy.optimize.elementwise.find_root
 
-**How we share it:** a Jupyter notebook in this GitHub repo (GitHub shows it with all plots), posted on the Scientific Python Discourse forum (SciPy category) by **Dec 4**.
+Measure speed and reliability.
 
-**Contribution and why it's useful:**
-- *Distributions:* a step-by-step guide showing what common distributions look like, how their parameters change them, and how to fit real data and pick the best fit (AIC and Q–Q plots). The SciPy docs list the distributions but don't walk you through choosing one.
-- *Optimizers:* a head-to-head race of SciPy's optimizers on classic test problems, with clear advice on which method to use when. Choosing a method is a common question, and this gives an answer backed by evidence.
+Related to the paper: speed matters when the solve happens millions of times.
+New: a practical speed guide focused on Python and SciPy. Most users don't know the vectorized options exist.
+Course topics: Rootfinding, Newton methods
+4. Pipe flow: using a cheap approximation as a starting guess
 
-**Presentation day:** Dec 11
+Engineers find the friction in a pipe with the Colebrook equation, which needs a root finder. There's also a quick explicit formula (Swamee–Jain) that gives an approximate answer. Show that starting Newton from that approximation gets the exact answer in 1–2 steps instead of many.
 
-**Repository:** [paste repo link]
+Related to the paper: the idea of using an approximate answer as a starting point.
+New: a different field (civil and mechanical engineering) and a different equation.
+Course topics: Rootfinding, Newton methods, Conditioning
 
-## Team & responsibilities
-| Person | Role | Due |
-|---|---|---|
-| [Name] | Notebook sections 1–2 (background, examples) | Dec 2 |
-| [Name] | Notebook sections 3–4 (main analysis) | Dec 2 |
-| [Name] | Takeaways, clean-up, Discourse post | Dec 4 |
-| [Name] | Slides, including a project-planning slide (timeline + roles) | Dec 9 |
+My recommendation is #1 (Kepler's equation). It's one equation, easy to code, produces a striking picture for the slides, and has a clear "here's which method and guess to use" takeaway for the community. You can cite the paper as inspiration ("Muñoz Moncayo et al. studied how starting guesses and Newton variants affect a fluids root-finding problem; we ask the same question for orbital mechanics") without copying anything.
 
-**Timeline:** statement Dec 1 → notebook done Dec 3 → shared with community Dec 4 → slides done Dec 9 → present Dec 11
+Want me to build the notebook and README for one of these?
 
-1. Fitting a curve to data with curve_fit (my pick)
-Take some real data, like a cup of coffee cooling over time, and find the equation that best matches it. The notebook shows a straight-line fit, then an exponential one, and uses the result to predict, say, when the coffee hits drinking temperature.
-
-Audience: beginners in science and engineering classes who fit curves in Excel today
-Why it's useful: it's one of the most common things people do with data, and it's about 5 lines of SciPy
-
-2. Simulating a disease outbreak with solve_ivp
-Use the classic SIR model (Susceptible → Infected → Recovered) and plot how an outbreak spreads. Then change one number, like the infection rate, and show how the curve flattens.
-
-Audience: students new to differential equations
-Why it's useful: it's visual and easy to relate to, and it makes a great presentation
-
-3. Cleaning up a noisy signal with scipy.signal
-Make a clean sound wave, add noise, then use a filter to remove the noise. Before and after plots show the difference.
-
-Audience: engineering and physics students
-Why it's useful: filtering is everywhere (audio, sensors, heart-rate data), and the before/after plots are easy for anyone to follow
-
-4. Area under a curve with integrate.quad
-Calculate areas the computer's way, like the distance a car travels from its speed over time, and check against the answer by hand.
-
-Audience: calculus students
-Why it's useful: it shows how calculus problems actually get solved by software
