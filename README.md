@@ -45,3 +45,27 @@ Or open the `.ipynb` file directly on GitHub to read it with all outputs already
 | [Name] | Slides, including a project-planning slide (timeline + roles) | Dec 9 |
 
 **Timeline:** statement Dec 1 → notebook done Dec 3 → shared with community Dec 4 → slides done Dec 9 → present Dec 11
+
+1. Fitting a curve to data with curve_fit (my pick)
+Take some real data, like a cup of coffee cooling over time, and find the equation that best matches it. The notebook shows a straight-line fit, then an exponential one, and uses the result to predict, say, when the coffee hits drinking temperature.
+
+Audience: beginners in science and engineering classes who fit curves in Excel today
+Why it's useful: it's one of the most common things people do with data, and it's about 5 lines of SciPy
+
+2. Simulating a disease outbreak with solve_ivp
+Use the classic SIR model (Susceptible → Infected → Recovered) and plot how an outbreak spreads. Then change one number, like the infection rate, and show how the curve flattens.
+
+Audience: students new to differential equations
+Why it's useful: it's visual and easy to relate to, and it makes a great presentation
+
+3. Cleaning up a noisy signal with scipy.signal
+Make a clean sound wave, add noise, then use a filter to remove the noise. Before and after plots show the difference.
+
+Audience: engineering and physics students
+Why it's useful: filtering is everywhere (audio, sensors, heart-rate data), and the before/after plots are easy for anyone to follow
+
+4. Area under a curve with integrate.quad
+Calculate areas the computer's way, like the distance a car travels from its speed over time, and check against the answer by hand.
+
+Audience: calculus students
+Why it's useful: it shows how calculus problems actually get solved by software
