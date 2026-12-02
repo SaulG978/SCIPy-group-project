@@ -55,10 +55,11 @@ They studied starting guesses for Newton-type solvers in fluid simulations; we a
 **Presentation:** Dec 04
 
 ## Team
-| Task | Owner | Role (CRediT) |
+| Task | Owner | Role (Credit) |
 |---|---|---|
 | Part 1: Newton tests + fractal | [Name] | Software |
 | Part 1: strategies + convergence | [Name] | Methodology |
 | Part 2: curve_fit tests + strategies | [Name] | Investigation |
+| Part 3: Multi-start helpers, experiments, plots, and explanations | Aditya Gupta | Software, Investigation |
 | README + Discourse post | [Name] | Writing |
 | Slides | Everyone | |
