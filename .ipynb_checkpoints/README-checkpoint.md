@@ -20,7 +20,7 @@ simple, practical ways to choose a good one.
 
 **Part 2: Fitting data with `scipy.optimize.curve_fit`**
 - Fitting a peak with different starting guesses (`p0`): SciPy's default fails, a guess from the data works
-- Sweep of starting guesses: only about 16% of the guesses we tried succeed
+- Sweep of starting guesses: only about 20% of the guesses we tried succeed
 - Strategies for picking `p0`
 
 **Conclusion:** both tools are fast and accurate only from a good start. Flat regions cause failures,
@@ -52,7 +52,7 @@ Noisy data and Nonlinear regression (Oct 16–26), Optimization (Oct 30)
 Riemann Solvers for the Shallow Water and Euler Equations* (2022), [arXiv:2209.12235](https://arxiv.org/abs/2209.12235).
 They studied starting guesses for Newton-type solvers in fluid simulations; we ask the same question for everyday problems.
 
-**Presentation:** Dec 11
+**Presentation:** Dec 04
 
 ## Team
 | Task | Owner | Role (CRediT) |
